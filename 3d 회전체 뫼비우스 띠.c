@@ -1,9 +1,3 @@
-// Mobius Strip ? ASCII 3D (C)
-// µµ³Ó ÄÚµå¿Í µ¿ÀÏÇÑ È­¸é ¼¼ÆÃ (80x22, scale 30/15, cam 5)
-//
-// Build: gcc -O2 -o mobius mobius.c -lm
-// Run:   ./mobius
-
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
@@ -29,15 +23,15 @@ int main() {
             float cu  = cosf(u),        su  = sinf(u);
 
             for (v = -1.5f; v <= 1.5f; v += 0.05f) {
-                // ¦¡¦¡ ¸şºñ¿ì½º Ç¥¸é ÁÂÇ¥ ¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
-                // R=2 ·Î µµ³Ó°ú ºñ½ÁÇÑ Å©±â
+                // â”€â”€ ë«¼ë¹„ìš°ìŠ¤ í‘œë©´ ì¢Œí‘œ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                // R=2 ë¡œ ë„ë„›ê³¼ ë¹„ìŠ·í•œ í¬ê¸°
                 float R  = 2.0f;
                 float r  = R + v * cu2;
                 float px = r * cu;
                 float py = r * su;
                 float pz = v * su2;
 
-                // ¦¡¦¡ ¹ı¼± (¡Óp/¡Óu ¡¿ ¡Óp/¡Óv) ¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
+                // â”€â”€ ë²•ì„  (âˆ‚p/âˆ‚u Ã— âˆ‚p/âˆ‚v) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 float dux = -su*r  + cu*(-v*su2*0.5f);
                 float duy =  cu*r  + su*(-v*su2*0.5f);
                 float duz =  v*cu2*0.5f;
@@ -53,8 +47,8 @@ int main() {
                 if (nl < 1e-6f) continue;
                 nx/=nl; ny/=nl; nz/=nl;
 
-                // ¦¡¦¡ È¸Àü (µµ³Ó°ú µ¿ÀÏÇÑ ¹æ½Ä) ¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡
-                // YÃà È¸Àü (A)
+                // â”€â”€ íšŒì „ (ë„ë„›ê³¼ ë™ì¼í•œ ë°©ì‹) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                // Yì¶• íšŒì „ (A)
                 float tx = px*cA + pz*sA;
                 float tz = -px*sA + pz*cA;
                 px = tx; pz = tz;
@@ -62,7 +56,7 @@ int main() {
                 float tnz = -nx*sA + nz*cA;
                 nx = tnx; nz = tnz;
 
-                // XÃà È¸Àü (B)
+                // Xì¶• íšŒì „ (B)
                 float ty  = py*cB - pz*sB;
                 tz        = py*sB + pz*cB;
                 py = ty; pz = tz;
@@ -70,7 +64,7 @@ int main() {
                 tnz        = ny*sB + nz*cB;
                 ny = tny; nz = tnz;
 
-                // ¦¡¦¡ Åõ¿µ (µµ³Ó°ú µ¿ÀÏ: scale 30/15, cam 5) ¦¡¦¡¦¡¦¡
+                // â”€â”€ íˆ¬ì˜ (ë„ë„›ê³¼ ë™ì¼: scale 30/15, cam 5) â”€â”€â”€â”€
                 float D = 1.0f / (pz + 5.0f);
                 int x = (int)(40 + 30.0f * px * D);
                 int y = (int)(12 + 15.0f * py * D);
@@ -78,7 +72,7 @@ int main() {
 
                 if (y >= 0 && y < 22 && x >= 0 && x < 80 && D > z[o]) {
                     z[o] = D;
-                    // µµ³Ó°ú µ¿ÀÏÇÑ ¹à±â °è»ê ¹æ½Ä
+                    // ë„ë„›ê³¼ ë™ì¼í•œ ë°ê¸° ê³„ì‚° ë°©ì‹
                     float lum = nx*0.7f + ny*0.5f + nz*0.4f;
                     int N = (int)(lum * 8.0f);
                     if (N < 0) N = 0;
@@ -100,4 +94,5 @@ int main() {
     }
     return 0;
 }
+
 
